@@ -1,0 +1,1262 @@
+‎Index.htm1‎
+Original file line number	Diff line number	Diff line change
+@@ -0,0 +1,1734 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1018">
+<title>Roulette Analytics PRO</title>
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+:root{
+    --bg:#080e15;
+    --card:#121c27;
+    --card2:#1a2734;
+    --gold:#f1bd3d;
+    --gold2:#ffda72;
+    --red:#d92f3f;
+    --green:#12a865;
+    --black:#050608;
+    --text:#f5f7fa;
+    --muted:#8493a2;
+    --border:#293847;
+    --blue:#378fd0;
+}
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at top,#172635 0,#080e15 42%);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,
+                 "SF Pro Display",Arial,sans-serif;
+    padding-bottom:90px;
+}
+.app{
+    max-width:700px;
+    margin:auto;
+    padding:
+        max(12px,env(safe-area-inset-top))
+        12px
+        30px;
+}
+/* HEADER */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 2px 16px;
+}
+.logo{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.logoIcon{
+    font-size:31px;
+}
+.logoTitle{
+    font-size:19px;
+    font-weight:800;
+    color:var(--gold2);
+}
+.logoSub{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:2px;
+}
+.menu{
+    font-size:28px;
+    color:var(--gold);
+}
+/* CARDS */
+.card{
+    background:
+        linear-gradient(145deg,#182532,#101923);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+.sectionTitle{
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+.muted{
+    color:var(--muted);
+}
+/* HISTORY */
+.history{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding-bottom:4px;
+}
+.history::-webkit-scrollbar{
+    display:none;
+}
+/* BALL */
+.ball{
+    flex:0 0 auto;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:16px;
+    font-weight:800;
+    color:white;
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.18),
+        0 3px 8px rgba(0,0,0,.35);
+}
+.red{
+    background:linear-gradient(#ec4050,#a91f2c);
+}
+.black{
+    background:linear-gradient(#252b31,#030405);
+    border:1px solid #59636d;
+}
+.green{
+    background:linear-gradient(#20c77c,#087b4a);
+}
+/* WHEEL */
+.wheelArea{
+    display:flex;
+    justify-content:center;
+    margin:12px 0 18px;
+}
+.wheel{
+    width:min(82vw,330px);
+    height:min(82vw,330px);
+    border-radius:50%;
+    position:relative;
+    background:
+        conic-gradient(
+            #111 0deg 10deg,
+            #c72b38 10deg 20deg,
+            #111 20deg 30deg,
+            #c72b38 30deg 40deg,
+            #111 40deg 50deg,
+            #c72b38 50deg 60deg,
+            #111 60deg 70deg,
+            #c72b38 70deg 80deg,
+            #111 80deg 90deg,
+            #c72b38 90deg 100deg,
+            #111 100deg 110deg,
+            #c72b38 110deg 120deg,
+            #111 120deg 130deg,
+            #c72b38 130deg 140deg,
+            #111 140deg 150deg,
+            #c72b38 150deg 160deg,
+            #111 160deg 170deg,
+            #c72b38 170deg 180deg,
+            #111 180deg 190deg,
+            #c72b38 190deg 200deg,
+            #111 200deg 210deg,
+            #c72b38 210deg 220deg,
+            #111 220deg 230deg,
+            #c72b38 230deg 240deg,
+            #111 240deg 250deg,
+            #c72b38 250deg 260deg,
+            #111 260deg 270deg,
+            #c72b38 270deg 280deg,
+            #111 280deg 290deg,
+            #c72b38 290deg 300deg,
+            #111 300deg 310deg,
+            #c72b38 310deg 320deg,
+            #111 320deg 330deg,
+            #c72b38 330deg 340deg,
+            #111 340deg 350deg,
+            #18a866 350deg 360deg
+        );
+    border:9px solid #d8a83c;
+    box-shadow:
+        0 0 0 4px #684b17,
+        0 12px 35px rgba(0,0,0,.6);
+}
+.wheelCenter{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle,#e5b84f,#795514 60%,#21170a);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    border:6px solid #4b3615;
+    box-shadow:inset 0 0 15px #000;
+}
+/* PREDICTION */
+.prediction{
+    background:
+        linear-gradient(145deg,#063d25,#062b1d);
+    border:1px solid #168b54;
+}
+.topNumbers{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin:12px 0;
+}
+.topNumber{
+    text-align:center;
+}
+.topNumber .ball{
+    width:58px;
+    height:58px;
+    font-size:21px;
+    margin:auto;
+}
+.score{
+    color:var(--gold2);
+    font-size:13px;
+    margin-top:5px;
+    font-weight:700;
+}
+/* BUTTON */
+button{
+    border:0;
+    border-radius:12px;
+    padding:14px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+.primary{
+    background:linear-gradient(#ffd75e,#d99f19);
+    color:#17110a;
+    width:100%;
+    box-shadow:0 5px 15px rgba(217,159,25,.25);
+}
+.secondary{
+    background:#293847;
+    color:white;
+}
+/* NUMBER PAD */
+.numberPad{
+    display:grid;
+    grid-template-columns:
+        repeat(6,1fr);
+    gap:7px;
+}
+.numButton{
+    min-height:47px;
+    padding:0;
+    border-radius:11px;
+    color:white;
+    font-size:15px;
+}
+.numButton.red{
+    background:var(--red);
+}
+.numButton.black{
+    background:#050607;
+}
+.numButton.green{
+    background:var(--green);
+}
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:
+        repeat(2,1fr);
+    gap:8px;
+}
+.stat{
+    background:var(--card2);
+    border-radius:13px;
+    padding:12px;
+}
+.statName{
+    color:var(--muted);
+    font-size:12px;
+}
+.statValue{
+    color:var(--gold2);
+    font-size:24px;
+    font-weight:800;
+    margin-top:3px;
+}
+/* BARS */
+.barRow{
+    display:grid;
+    grid-template-columns:27px 1fr 32px;
+    align-items:center;
+    gap:6px;
+    margin:6px 0;
+    font-size:12px;
+}
+.barBackground{
+    height:12px;
+    background:#263442;
+    border-radius:5px;
+    overflow:hidden;
+}
+.barFill{
+    height:100%;
+    background:linear-gradient(
+        90deg,#d99f22,#ffdc67
+    );
+}
+/* RANK */
+.rankRow{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:9px 0;
+}
+.rankNo{
+    width:24px;
+    color:var(--muted);
+}
+.rankBall{
+    width:38px;
+    height:38px;
+    font-size:14px;
+}
+.rankBar{
+    flex:1;
+}
+.rankScore{
+    width:48px;
+    text-align:right;
+    color:var(--gold2);
+    font-size:12px;
+}
+/* TABLE */
+.table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+.table td,
+.table th{
+  padding:9px 4px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+}
+.good{
+    color:#39db91;
+}
+.warning{
+    color:#f4c653;
+}
+.bad{
+    color:#ff6876;
+}
+/* NAV */
+.bottomNav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:75px;
+    padding-bottom:env(safe-area-inset-bottom);
+    background:rgba(10,16,23,.96);
+    backdrop-filter:blur(16px);
+    border-top:1px solid #273543;
+    display:flex;
+    justify-content:center;
+    z-index:100;
+}
+.navInner{
+    width:min(700px,100%);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+.navButton{
+    background:none;
+    color:#788694;
+    border-radius:0;
+    font-size:11px;
+    padding:7px 2px;
+}
+.navButton.active{
+    color:var(--gold2);
+}
+.navIcon{
+    display:block;
+    font-size:22px;
+    margin-bottom:2px;
+}
+/* SECTIONS */
+.page{
+    display:none;
+}
+.page.active{
+    display:block;
+}
+/* MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(5px);
+    display:none;
+    align-items:flex-end;
+    z-index:200;
+}
+.modal.active{
+    display:flex;
+}
+.sheet{
+    background:#111c27;
+    border-radius:22px 22px 0 0;
+    padding:20px;
+    width:100%;
+    max-height:85vh;
+    overflow:auto;
+}
+/* DESKTOP */
+@media(min-width:700px){
+    .stats{
+        grid-template-columns:
+            repeat(4,1fr);
+    }
+    .numberPad{
+        grid-template-columns:
+            repeat(10,1fr);
+    }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<!-- HEADER -->
+<div class="header">
+<div class="logo">
+<div class="logoIcon">👑</div>
+<div>
+<div class="logoTitle">
+Roulette Analytics PRO
+</div>
+<div class="logoSub">
+Статистичний аналіз
+</div>
+</div>
+</div>
+<div class="menu">☰</div>
+</div>
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="card">
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+">
+<b>Останні результати</b>
+<span class="muted">
+Всього: <b id="total">0</b>
+</span>
+</div>
+<div class="history" id="history"></div>
+</div>
+<div class="card">
+<div class="wheelArea">
+<div class="wheel">
+<div class="wheelCenter"></div>
+</div>
+</div>
+<button class="primary"
+onclick="showInput()">
+＋ ДОДАТИ РЕЗУЛЬТАТ
+</button>
+</div>
+<div class="card prediction">
+<div class="sectionTitle">
+🎯 Статистичний рейтинг
+</div>
+<div class="topNumbers"
+id="topNumbers">
+</div>
+<button class="secondary"
+style="width:100%"
+onclick="go('ranking')">
+Деталі рейтингу
+</button>
+<div class="muted"
+style="font-size:11px;margin-top:10px">
+Рейтинг не є гарантованим прогнозом.
+</div>
+</div>
+<div class="card">
+<div class="sectionTitle">
+📊 Основна статистика
+</div>
+<div class="stats"
+id="stats">
+</div>
+</div>
+<div class="card">
+<div class="sectionTitle">
+📈 Частота чисел
+</div>
+<div id="frequency"></div>
+</div>
+</div>
+<!-- HISTORY -->
+<div id="historyPage" class="page">
+<div class="card">
+<div class="sectionTitle">
+Історія обертань
+</div>
+<div class="numbers"
+style="display:flex;flex-wrap:wrap;gap:6px"
+id="fullHistory">
+</div>
+</div>
+<div class="card">
+<div class="sectionTitle">
+Додати результати
+</div>
+<div class="numberPad"
+id="numberPad">
+</div>
+</div>
+</div>
+<!-- RANKING -->
+<div id="rankingPage" class="page">
+<div class="card">
+<div class="sectionTitle">
+🎯 Статистичний рейтинг
+</div>
+<div id="ranking"></div>
+<div class="muted"
+style="font-size:12px;margin-top:15px">
+Модель використовує частоту, останні 20/50/100
+обертань та давність появи числа.
+</div>
+</div>
+<div class="card">
+<div class="sectionTitle">
+🧪 Backtesting
+</div>
+<button class="primary"
+onclick="backtest()">
+ЗАПУСТИТИ BACKTEST
+</button>
+<div id="backtestResult"
+style="margin-top:15px">
+</div>
+</div>
+</div>
+<!-- ANALYTICS -->
+<div id="analyticsPage" class="page">
+<div class="card">
+<div class="sectionTitle">
+⚖️ χ²-тест
+</div>
+<div class="stats">
+<div class="stat">
+<div class="statName">χ²</div>
+<div class="statValue" id="chi">—</div>
+</div>
+<div class="stat">
+<div class="statName">df</div>
+<div class="statValue">36</div>
+</div>
+<div class="stat">
+<div class="statName">p-value</div>
+<div class="statValue" id="pvalue">—</div>
+</div>
+<div class="stat">
+<div class="statName">Обертання</div>
+<div class="statValue" id="nstat">0</div>
+</div>
+</div>
+<p class="muted" style="font-size:12px">
+Тест оцінює відповідність історії рівномірному
+розподілу. Він не прогнозує майбутнє число.
+</p>
+</div>
+<div class="card">
+<div class="sectionTitle">
+🔥 Серії
+</div>
+<div id="streaks"></div>
+</div>
+<div class="card">
+<div class="sectionTitle">
+🎡 Сектори колеса
+</div>
+<div id="sectors"></div>
+</div>
+</div>
+<!-- BANK -->
+<div id="bankPage" class="page">
+<div class="card">
+<div class="sectionTitle">
+💰 Симулятор банкролу
+</div>
+<label class="muted">
+Банк
+</label>
+<input
+id="bank"
+type="number"
+value="1000"
+style="
+width:100%;
+margin:6px 0 12px;
+padding:13px;
+background:#1b2835;
+border:0;
+border-radius:10px;
+color:white;
+">
+<label class="muted">
+Ставка
+</label>
+<input
+id="stake"
+type="number"
+value="10"
+style="
+width:100%;
+margin:6px 0 12px;
+padding:13px;
+background:#1b2835;
+border:0;
+border-radius:10px;
+color:white;
+">
+<div class="grid"
+style="grid-template-columns:repeat(2,1fr)">
+<button class="secondary"
+onclick="bet('red')">
+🔴 Червоне
+</button>
+<button class="secondary"
+onclick="bet('black')">
+⚫ Чорне
+</button>
+<button class="secondary"
+onclick="bet('even')">
+Парне
+</button>
+<button class="secondary"
+onclick="bet('odd')">
+Непарне
+</button>
+</div>
+<div id="bankResult"
+style="margin-top:15px">
+</div>
+<p class="muted" style="font-size:12px">
+Для європейської рулетки математичне очікування
+ставки 1:1 становить −1/37 ≈ −2,70%.
+</p>
+</div>
+</div>
+</div>
+<!-- NAV -->
+<div class="bottomNav">
+<div class="navInner">
+<button class="navButton active"
+onclick="go('home',this)">
+<span class="navIcon">⌂</span>
+Головна
+</button>
+<button class="navButton"
+onclick="go('historyPage',this)">
+<span class="navIcon">◉</span>
+Історія
+</button>
+<button class="navButton"
+onclick="go('analyticsPage',this)">
+<span class="navIcon">▥</span>
+Аналіз
+</button>
+<button class="navButton"
+onclick="go('rankingPage',this)">
+<span class="navIcon">🎯</span>
+Рейтинг
+</button>
+</div>
+</div>
+<!-- INPUT MODAL -->
+<div class="modal" id="modal">
+<div class="sheet">
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+">
+<h3 style="margin:0">
+Додати результат
+</h3>
+<button class="secondary"
+onclick="hideInput()">
+Закрити
+</button>
+</div>
+<div class="numberPad"
+id="modalPad">
+</div>
+</div>
+</div>
+<script>
+/* =========================
+   DATA
+========================= */
+let data =
+JSON.parse(
+localStorage.getItem("roulette_mobile_history")
+|| "[]"
+);
+const reds=[
+1,3,5,7,9,12,14,16,18,
+19,21,23,25,27,30,32,34,36
+];
+const wheel=[
+0,32,15,19,4,21,2,25,17,34,
+6,27,13,36,11,30,8,23,10,5,
+24,16,33,1,20,14,31,9,22,18,
+29,7,28,12,35,3,26
+];
+function save(){
+ localStorage.setItem(
+"roulette_mobile_history",
+JSON.stringify(data)
+);
+}
+function getColor(n){
+if(n===0)return"green";
+return reds.includes(n)
+?"red"
+:"black";
+}
+/* =========================
+   NAVIGATION
+========================= */
+function go(page,button){
+document.querySelectorAll(".page")
+.forEach(x=>x.classList.remove("active"));
+document.getElementById(page)
+.classList.add("active");
+document.querySelectorAll(".navButton")
+.forEach(x=>x.classList.remove("active"));
+if(button)
+button.classList.add("active");
+render();
+}
+/* =========================
+   NUMBER INPUT
+========================= */
+function makeButton(n){
+const b=document.createElement("button");
+b.className=
+"numButton "+getColor(n);
+b.textContent=n;
+b.onclick=()=>addNumber(n);
+return b;
+}
+function buildPads(){
+const pads=[
+document.getElementById("numberPad"),
+document.getElementById("modalPad")
+];
+pads.forEach(p=>{
+p.innerHTML="";
+for(let n=0;n<=36;n++)
+p.appendChild(makeButton(n));
+});
+}
+function showInput(){
+document.getElementById("modal")
+.classList.add("active");
+}
+function hideInput(){
+document.getElementById("modal")
+.classList.remove("active");
+}
+function addNumber(n){
+data.push(n);
+save();
+hideInput();
+render();
+}
+/* =========================
+   RENDER
+========================= */
+function render(){
+document.getElementById("total")
+.textContent=data.length;
+renderHistory();
+renderStats();
+renderFrequency();
+renderPrediction();
+renderRanking();
+renderAnalytics();
+}
+function renderHistory(){
+const h=document.getElementById("history");
+h.innerHTML=data
+.slice(-15)
+.reverse()
+.map(n=>`
+<div class="ball ${getColor(n)}">
+${n}
+</div>
+`).join("");
+const full=document.getElementById("fullHistory");
+full.innerHTML=data
+.slice()
+.reverse()
+.map(n=>`
+<div class="ball ${getColor(n)}"
+style="width:38px;height:38px">
+${n}
+</div>
+`).join("");
+}
+/* =========================
+   STATS
+========================= */
+function renderStats(){
+const n=data.length;
+if(!n){
+document.getElementById("stats").innerHTML=`
+<div class="stat">
+<div class="statName">Результатів</div>
+<div class="statValue">0</div>
+</div>`;
+return;
+}
+const red=data.filter(x=>reds.includes(x)).length;
+const black=data.filter(
+x=>x!==0&&!reds.includes(x)
+).length;
+const zero=data.filter(x=>x===0).length;
+const even=data.filter(
+x=>x!==0&&x%2===0
+).length;
+const odd=data.filter(
+x=>x%2===1
+).length;
+document.getElementById("stats").innerHTML=`
+<div class="stat">
+<div class="statName">Обертань</div>
+<div class="statValue">${n}</div>
+</div>
+<div class="stat">
+<div class="statName">🔴 Червоне</div>
+<div class="statValue">${red}</div>
+</div>
+<div class="stat">
+<div class="statName">⚫ Чорне</div>
+<div class="statValue">${black}</div>
+</div>
+<div class="stat">
+<div class="statName">🟢 Нуль</div>
+<div class="statValue">${zero}</div>
+</div>
+<div class="stat">
+<div class="statName">Парні</div>
+<div class="statValue">${even}</div>
+</div>
+<div class="stat">
+<div class="statName">Непарні</div>
+<div class="statValue">${odd}</div>
+</div>
+`;
+}
+/* =========================
+   FREQUENCY
+========================= */
+function renderFrequency(){
+const counts=Array(37).fill(0);
+data.forEach(n=>counts[n]++);
+const max=Math.max(...counts,1);
+document.getElementById("frequency").innerHTML=
+counts.map((x,n)=>`
+<div class="barRow">
+<span>${n}</span>
+<div class="barBackground">
+<div class="barFill"
+style="width:${x/max*100}%">
+</div>
+</div>
+<span>${x}</span>
+</div>
+`).join("");
+}
+/* =========================
+   PREDICTION
+========================= */
+function model(){
+const scores=Array(37).fill(0);
+if(data.length<20)
+return scores;
+const r20=data.slice(-20);
+const r50=data.slice(-50);
+const r100=data.slice(-100);
+for(let n=0;n<=36;n++){
+const total=data.filter(
+x=>x===n
+).length;
+const a=r20.filter(
+x=>x===n
+).length;
+const b=r50.filter(
+x=>x===n
+).length;
+const c=r100.filter(
+x=>x===n
+).length;
+let last=-1;
+for(
+let i=data.length-1;
+i>=0;
+i--
+){
+if(data[i]===n){
+last=i;
+break;
+}
+}
+const absence=
+last<0
+?data.length
+:data.length-1-last;
+scores[n]=
+(total/data.length)*.25+
+(a/Math.max(20,r20.length))*.30+
+(b/Math.max(50,r50.length))*.20+
+(c/Math.max(100,r100.length))*.15+
+(Math.min(absence/50,1))*.10;
+}
+return scores;
+}
+function getRanking(){
+return model()
+.map((score,n)=>({
+n,
+score
+}))
+.sort((a,b)=>b.score-a.score);
+}
+function renderPrediction(){
+const box=document.getElementById("topNumbers");
+if(data.length<20){
+box.innerHTML=`
+<div class="muted">
+Потрібно мінімум 20 результатів
+</div>`;
+return;
+}
+const rank=getRanking();
+box.innerHTML=rank
+.slice(0,3)
+.map(x=>`
+<div class="topNumber">
+<div class="ball ${getColor(x.n)}">
+${x.n}
+</div>
+<div class="score">
+${(x.score*100).toFixed(1)}
+</div>
+</div>
+`).join("");
+}
+/* =========================
+   RANKING
+========================= */
+function renderRanking(){
+const box=document.getElementById("ranking");
+if(data.length<20){
+box.innerHTML=`
+<p class="muted">
+Потрібно мінімум 20 результатів.
+</p>`;
+return;
+}
+const rank=getRanking();
+const max=rank[0].score||1;
+box.innerHTML=rank
+.slice(0,10)
+.map((x,i)=>`
+<div class="rankRow">
+<div class="rankNo">
+${i+1}
+</div>
+<div class="ball rankBall ${getColor(x.n)}">
+${x.n}
+</div>
+<div class="rankBar">
+<div class="barBackground">
+<div class="barFill"
+style="width:${x.score/max*100}%">
+</div>
+</div>
+</div>
+<div class="rankScore">
+${(x.score*100).toFixed(1)}
+</div>
+</div>
+`).join("");
+}
+/* =========================
+   CHI SQUARE
+========================= */
+function renderAnalytics(){
+if(!data.length)return;
+const counts=Array(37).fill(0);
+data.forEach(n=>counts[n]++);
+const expected=data.length/37;
+let chi=0;
+counts.forEach(x=>{
+chi+=
+Math.pow(x-expected,2)
+/expected;
+});
+document.getElementById("chi")
+.textContent=chi.toFixed(2);
+document.getElementById("nstat")
+.textContent=data.length;
+/*
+Approximation of p-value.
+*/
+let p=Math.exp(-chi/2);
+document.getElementById("pvalue")
+.textContent=p.toFixed(3);
+/* streak */
+let redMax=0;
+let blackMax=0;
+let red=0;
+let black=0;
+for(const n of data){
+if(reds.includes(n)){
+red++;
+black=0;
+}else if(n!==0){
+black++;
+red=0;
+}else{
+red=0;
+black=0;
+}
+redMax=Math.max(redMax,red);
+blackMax=Math.max(blackMax,black);
+}
+document.getElementById("streaks")
+.innerHTML=`
+<div class="stats">
+<div class="stat">
+<div class="statName">
+Макс. червоних
+</div>
+<div class="statValue">
+${redMax}
+</div>
+</div>
+<div class="stat">
+<div class="statName">
+Макс. чорних
+</div>
+<div class="statValue">
+${blackMax}
+</div>
+</div>
+</div>
+`;
+/* sectors */
+const sectors=[
+[0,12],
+[13,24],
+[25,36]
+];
+document.getElementById("sectors")
+.innerHTML=sectors
+.map(s=>{
+const count=data.filter(
+n=>n>=s[0]&&n<=s[1]
+).length;
+return `
+<div class="barRow">
+<span>
+${s[0]}–${s[1]}
+</span>
+<div class="barBackground">
+<div class="barFill"
+style="width:${count/data.length*100}%">
+</div>
+</div>
+<span> 
+${(count/data.length*100).toFixed(1)}%
+</span>
+</div>
+`;
+}).join("");
+}
+/* =========================
+   BACKTEST
+========================= */
+function backtest(){
+if(data.length<50){
+document.getElementById("backtestResult")
+.innerHTML=`
+<p class="warning">
+Потрібно мінімум 50 результатів.
+</p>`;
+return;
+}
+let top1=0;
+let top3=0;
+let top5=0;
+let tests=0;
+for(let i=20;i<data.length;i++){
+const train=data.slice(0,i);
+const scores=Array(37).fill(0);
+const r20=train.slice(-20);
+const r50=train.slice(-50);
+const r100=train.slice(-100);
+for(let n=0;n<=36;n++){
+const total=train.filter(
+x=>x===n
+).length;
+const a=r20.filter(
+x=>x===n
+).length;
+const b=r50.filter(
+x=>x===n
+).length;
+const c=r100.filter(
+x=>x===n
+).length;
+scores[n]=
+(total/train.length)*.25+
+(a/20)*.30+
+(b/50)*.20+
+(c/100)*.15;
+}
+const ranking=scores
+.map((s,n)=>({n,s}))
+.sort((a,b)=>b.s-a.s)
+.map(x=>x.n);
+const actual=data[i];
+if(ranking[0]===actual)
+top1++;
+if(ranking.slice(0,3).includes(actual))
+top3++;
+if(ranking.slice(0,5).includes(actual))
+top5++;
+tests++;
+}
+document.getElementById("backtestResult")
+.innerHTML=`
+<div class="stats">
+<div class="stat">
+<div class="statName">
+Тестів
+</div>
+<div class="statValue">
+${tests}
+</div>
+</div>
+<div class="stat">
+<div class="statName">
+TOP-1
+</div>
+<div class="statValue">
+${(top1/tests*100).toFixed(2)}%
+</div>
+</div>
+<div class="stat">
+<div class="statName">
+TOP-3
+</div>
+<div class="statValue">
+${(top3/tests*100).toFixed(2)}%
+</div>
+</div>
+<div class="stat">
+<div class="statName">
+TOP-5
+</div>
+<div class="statValue">
+${(top5/tests*100).toFixed(2)}%
+</div>
+</div>
+</div>
+<p class="muted"
+style="font-size:12px;margin-top:12px">
+Baseline для випадкової європейської рулетки:
+TOP-1 ≈ 2,70%,
+TOP-3 ≈ 8,11%,
+TOP-5 ≈ 13,51%.
+</p>
+`;
+}
+/* =========================
+   BANKROLL
+========================= */
+function bet(type){
+let bank=Number(
+document.getElementById("bank").value
+);
+const stake=Number(
+document.getElementById("stake").value
+);
+if(!data.length){
+alert("Спочатку додай результат.");
+return;
+}
+if(stake<=0||stake>bank){
+alert("Перевір банк та суму ставки.");
+return;
+}
+const last=data[data.length-1];
+let win=false;
+if(type==="red")
+win=reds.includes(last);
+if(type==="black")
+win=last!==0&&!reds.includes(last);
+if(type==="even")
+win=last!==0&&last%2===0;
+if(type==="odd")
+win=last%2===1;
+bank+=win?stake:-stake;
+document.getElementById("bank").value=
+bank.toFixed(2);
+document.getElementById("bankResult")
+.innerHTML=`
+<div class="card">
+Останній результат:
+<span class="ball ${getColor(last)}"
+style="display:inline-flex">
+${last}
+</span>
+<h2 style="
+color:${win?'#39db91':'#ff6876'}
+">
+${win?'ВИГРАШ':'ПРОГРАШ'}
+</h2>
+<div class="statValue">
+${bank.toFixed(2)} грн
+</div>
+</div>
+`;
+}
+/* =========================
+   START
+========================= */
+buildPads();
+render();
+</script>
+</body>
+</html>
+```
